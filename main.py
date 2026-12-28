@@ -69,7 +69,7 @@ class MosaicApp:
         ttk.Button(zoom_row, text="适应窗口", command=self.fit_image).pack(side="left", padx=4, expand=True, fill="x")
         ttk.Button(zoom_row, text="＋", width=4, command=lambda: self.change_zoom(1.25)).pack(side="left")
         self.zoom_label = ttk.Label(left, text="缩放：100%"); self.zoom_label.pack(anchor="e")
-        ttk.Label(left, text="提示：鼠标左键拖动涂选；滚轮缩放；复制选区可将当前选区同步到所有图片。").pack(anchor="w", pady=(8, 0), wraplength=225)
+        ttk.Label(left, text="提示：鼠标左键拖动涂选；滚轮缩放；复制选区可将当前选区同步到所有图片。", wraplength=225).pack(anchor="w", pady=(8, 0))
         right = ttk.Frame(body); right.pack(side="left", fill="both", expand=True)
         self.status = ttk.Label(right, text="请先导入图片", anchor="w"); self.status.pack(fill="x", pady=(0, 6))
         self.canvas = tk.Canvas(right, bg="#252525", highlightthickness=0, cursor="crosshair"); self.canvas.pack(fill="both", expand=True)
