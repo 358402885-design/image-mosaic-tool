@@ -1,0 +1,26 @@
+name: Build Mirage Tank Windows EXE
+on:
+  push:
+    branches: [mirage-tank-generator]
+    paths:
+      - "mirage_tank/**"
+      - ".github/workflows/build-mirage-tank.yml"
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install pillow pyinstaller
+      - name: Build EXE
+        working-directory: mirage_tank
+        run: pyinstaller --noconfirm --clean --onefile --windowed --name "幻影坦克隐藏图生成器" main.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 幻影坦克隐藏图生成器-Windows-EXE
+          path: mirage_tank/dist/幻影坦克隐藏图生成器.exe
+          retention-days: 14
