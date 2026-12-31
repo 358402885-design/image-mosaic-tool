@@ -1,4 +1,4 @@
-name: Build PNG Blur Preview EXE
+name: Build Phantom Tank APNG Generator EXE
 on:
   workflow_dispatch:
   push:
@@ -19,10 +19,10 @@ jobs:
           pip install pillow pyinstaller
       - name: Build EXE
         run: |
-          pyinstaller --noconfirm --clean --onefile --windowed --name "PNG模糊预览查看器" png-blur-preview-viewer/main.py
+          pyinstaller --noconfirm --clean --onefile --windowed --name "幻影坦克APNG生成器" png-blur-preview-viewer/main.py
       - name: Upload EXE
         uses: actions/upload-artifact@v4
         with:
-          name: PNG模糊预览查看器-Windows-EXE
-          path: dist/PNG模糊预览查看器.exe
+          name: 幻影坦克APNG生成器-Windows-EXE
+          path: dist/幻影坦克APNG生成器.exe
           if-no-files-found: error
